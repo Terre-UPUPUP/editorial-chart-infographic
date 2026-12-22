@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  #canvas { padding: 64px 64px 52px; }
+  .title { font-size: 72px; line-height: 1.08; letter-spacing: -0.02em; color: #0B0D12; }
+  .title .hl { color: #3653F5; }
+  .phase { grid-template-columns: 1fr 1fr; gap: 40px; margin-top: 52px; }
+  .dials { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; flex: 1 1 auto; margin: 26px 0 40px; min-height: 0; }
+  .dials .chart { margin: 0; }
+  .takeaway .hl { color: #3653F5; }
+  .notes { margin-top: 18px; font-size: 13px; color: #5D6B7A; }
+</style>
+</head><body>
+<div id="canvas" class="r4x5 mist">
+  <div class="title">Where engineering time creates the <span class="hl">most value.</span></div>
+  <div class="phase"><div class="h arrow">Today</div><div class="h">Tomorrow</div></div>
+  <div class="dials"><div class="chart" id="c1"></div><div class="chart" id="c2"></div></div>
+  <div class="takeaway">Digital tools absorb routine reporting so process engineers <span class="hl">can spend more time improving the plant.</span></div>
+  <div class="notes">Illustrative split of working time, not measured data.</div>
+</div>
+<script>
+// ILLUSTRATIVE SPLIT — replace with real shares if you have them.
+EC.ready(() => {
+  const light = "#4AA6EC", strong = "#3653F5";
+  EC.clockPie(document.getElementById('c1'), {
+    segments: [ { from: 0, to: 0.25, color: strong }, { from: 0.25, to: 1, color: light } ],
+    labels: [ { text: "Process\noptimization", seg: 0, at: "tr", angle: 0.17 },
+              { text: "Reporting and\npaperwork", seg: 1, at: "bl", angle: 0.66 } ]
+  });
+  EC.clockPie(document.getElementById('c2'), {
+    segments: [ { from: 0.75, to: 1.5, color: strong }, { from: 0.5, to: 0.75, color: light, r: 0.72 } ],
+    labels: [ { text: "Process\noptimization", seg: 0, at: "tr", angle: 1.17 },
+              { text: "Reporting and\npaperwork", seg: 1, at: "bl", angle: 0.66 } ]
+  });
+});
+</script>
+</body></html>

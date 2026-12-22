@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  .chart { margin-top: 30px; }
+</style>
+</head><body>
+<div id="canvas" class="r1x1 plain">
+  <div class="title">In a refinery, a change in one part can ripple through the whole site.</div>
+  <div class="chart" id="chart"></div>
+  <div class="notes"><p>Source: Illustrative framework for template testing</p></div>
+</div>
+<script>
+EC.ready(() => {
+  const L = "#4FA8EA", M = "--c-steel", D = "--c-steel2";
+  EC.arcSystem(document.getElementById('chart'), {
+    center: { label: "The refinery\nas a connected\nsystem" },
+    ring: ["Crude slate", "Process units", "Utilities", "Logistics"],
+    band: { label: "Operations and optimization" },
+    outcomes: { label: "Outcomes", items: [
+      { label: "Margin" }, { label: "Yield" }, { label: "Product\nmix" }, { label: "Energy\nuse" },
+      { label: "Throughput" }, { label: "Reliability" }, { label: "Inventory" },
+      { label: "Emissions", color: M, textColor: "#fff" }, { label: "Safety", color: M, textColor: "#fff" },
+      { label: "Regulation", color: D, textColor: "#fff" }, { label: "Community", color: D, textColor: "#fff" } ] },
+    outer: [ { text: "Value creation", at: 0.12 }, { text: "Operating outcomes", at: 0.32 },
+             { text: "Asset performance", at: 0.5 }, { text: "Broader outcomes", at: 0.86, bold: true } ],
+    outerTicks: [125, 55],
+    feedback: "Feedback"
+  });
+});
+</script>
+</body></html>

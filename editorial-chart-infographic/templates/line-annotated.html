@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  /* page-specific tweaks only */
+</style>
+</head><body>
+<div id="canvas" class="r1x1 light">
+  <div class="title">China overtook North America as the largest ethylene producer in the late 2010s.</div>
+  <div class="unit"><b>Share of global ethylene capacity,</b> 2000–25, %</div>
+  <div class="chart" id="chart"></div>
+  <div class="notes"><p>Source: Illustrative data for template testing — not real figures; replace with sourced data before publishing</p></div>
+</div>
+<script>
+// ILLUSTRATIVE DATA — replace.
+const yrs = [2000,2002,2004,2006,2008,2010,2012,2014,2016,2018,2020,2022,2025];
+const S = (vals) => yrs.map((y,i)=>[y, vals[i]]);
+EC.ready(() => {
+  EC.lineChart(document.getElementById('chart'), {
+    x: { domain: [2000, 2025], ticks: [2000,2005,2010,2015,2020,2025], format: v => v % 100 === 0 ? v : String(v).slice(2) },
+    y: { domain: [0, 35], ticks: [0,10,20,30] },
+    labelWidth: 200,
+    series: [
+      { name: "Mainland\nChina", color: "--c-plum",   values: S([6,6.5,7,8,9,10,11,13,16,20,24,27,30]) },
+      { name: "North America",   color: "--c-navy",   values: S([30,29,28,27,25,24,23,22,22,21,20,19,18.5]) },
+      { name: "Middle East",     color: "--c-orchid", values: S([8,9,10,12,14,16,17,17,17,16,16,15,14]) },
+      { name: "Western Europe",  color: "--c-blue",   values: S([22,21,20,19,18,17,16,15,14,13,12,11,10]) },
+      { name: "Rest of Asia",    color: "--c-cyan",   values: S([20,20,20,19,19,18,18,18,17,16,15,15,14.5]) }
+    ],
+    annotations: [
+      { x: 2018.3, y: 20.9, text: "**2018** China passes\nNorth America", dx: -330, dy: -205, leaderX: 150, bend: -0.25, drop: true }
+    ]
+  });
+});
+</script>
+</body></html>

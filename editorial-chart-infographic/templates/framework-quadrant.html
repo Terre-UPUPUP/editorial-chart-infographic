@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  #canvas { padding: 64px 64px 48px; }
+  .title { font-size: 66px; line-height: 1.04; max-width: none; text-wrap: nowrap; }
+  .title .sub { font-size: 54px; margin-top: 10px; }
+  .stage { position: relative; flex: 1 1 auto; margin-top: 44px; }
+  /* hero: replace the SVG with <img src="..."> (transparent PNG of a single real object works best) */
+  .hero { position: absolute; left: 50%; top: 47%; width: 520px; height: 520px; transform: translate(-50%, -50%); }
+  .hero img { width: 100%; height: 100%; object-fit: contain; }
+  .q-tl { left: 0; top: 0; } .q-tr { right: 0; top: 0; width: 300px; }
+  .q-bl { left: 0; top: 420px; } .q-br { right: 0; top: 420px; width: 300px; }
+  .quad p { font-size: 25px; }
+  .footer-row { margin-top: 0; }
+</style>
+</head><body>
+<div id="canvas" class="r1x1 soft">
+  <div class="title">A portfolio approach:<span class="sub">Four arenas<sup class="fn">1</sup> to restore growth</span></div>
+  <div class="stage">
+    <div class="hero"><svg id="hero" viewBox="-300 -300 600 600" width="100%" height="100%"></svg></div>
+    <div class="quad q-tl"><h3>Shape</h3><span class="pill">SECTORS</span><p>Battery materials,<br>electronic gases,<br>hydrogen carriers</p></div>
+    <div class="quad q-tr"><h3>Sustain</h3><span class="pill">SECTORS</span><p>Specialty coatings,<br>pharma intermediates,<br>water treatment</p></div>
+    <div class="quad q-bl"><h3>Accelerate</h3><span class="pill">SECTORS</span><p>Bio-based polymers,<br>recycled feedstocks</p></div>
+    <div class="quad q-br"><h3>Participate</h3><span class="pill">SECTORS</span><p>Synthetic fuels,<br>agricultural<br>biologicals</p></div>
+  </div>
+  <div class="footer-row">
+    <div class="notes"><p><span class="fn-num">1</span>Illustrative framework for template testing; an “arena” here means a niche that captures an outsize share of growth.</p></div>
+  </div>
+</div>
+<script>
+// Abstract hero motif: a disc built from radial ribs, with faint guide rays. Swap colour or replace with an <img>.
+EC.ready(() => {
+  const { el } = EC.util, s = document.getElementById('hero');
+  const color = getComputedStyle(document.documentElement).getPropertyValue('--c-electric').trim();
+  const g = el('g', {}, s);
+  for (let i = 0; i < 64; i++) {
+    const a = i / 64 * Math.PI * 2;
+    el('line', { x1: Math.cos(a) * 210, y1: Math.sin(a) * 210, x2: Math.cos(a) * 280, y2: Math.sin(a) * 280, stroke: '#9AA3AD', 'stroke-opacity': .28, 'stroke-width': 1 }, g);
+  }
+  el('circle', { cx: 0, cy: 0, r: 200, fill: color }, g);
+  for (let i = 0; i < 48; i++) {
+    const a = i / 48 * Math.PI * 2;
+    el('line', { x1: 0, y1: 0, x2: Math.cos(a) * 200, y2: Math.sin(a) * 200, stroke: '#FFFFFF', 'stroke-opacity': .22, 'stroke-width': 1.4 }, g);
+  }
+  el('circle', { cx: 0, cy: 0, r: 200, fill: 'url(#shade)' }, g);
+  const d = el('defs', {}, s), rg = el('radialGradient', { id: 'shade', cx: '42%', cy: '38%', r: '70%' }, d);
+  el('stop', { offset: '0%', 'stop-color': '#fff', 'stop-opacity': .18 }, rg);
+  el('stop', { offset: '100%', 'stop-color': '#000', 'stop-opacity': .22 }, rg);
+  el('circle', { cx: 0, cy: 0, r: 14, fill: '#fff', 'fill-opacity': .35 }, g);
+});
+</script>
+</body></html>

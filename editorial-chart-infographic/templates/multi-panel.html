@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  .title { font-size: 46px; }
+  .unit { font-weight: 650; font-size: 29px; margin-top: 28px; }
+  .unit sup { font-size: .55em; font-weight: 500; }
+  .panels { grid-template-columns: 1fr 1fr 1.08fr; margin-top: 44px; flex: 1 1 auto; margin-bottom: 44px; }
+  .panel h5 sup, .notes sup { font-size: .6em; }
+  .notes p { padding-left: 8px; text-indent: -8px; }
+</style>
+</head><body>
+<div id="canvas" class="r4x5 plain">
+  <div class="title">The fastest-growing specialty-chemical producers are more than twice as likely as slower peers to be built around low-carbon products.</div>
+  <div class="unit">Low-carbon product launches in select specialty-chemical segments<sup>1</sup></div>
+  <div class="panels">
+    <div class="panel"><h5><b>Low-carbon product launches, 2021–26,</b> thousands</h5><div class="chart" id="c1"></div></div>
+    <div class="panel"><h5><b>Low-carbon product launches, 2021–26,</b> % of total</h5><div class="chart" id="c2"></div></div>
+    <div class="panel solid"><h5><b>Share of 2025 sales from low-carbon products, by 2023–25 CAGR,</b> % of total</h5><div class="chart" id="c3"></div></div>
+  </div>
+  <div class="notes">
+    <p><sup>1</sup>Illustrative data for template testing — not real figures; replace with sourced data before publishing.</p>
+    <p><sup>2</sup>Projection assumes launches continue at the year-to-date pace.</p>
+    <p>Source: Illustrative</p>
+  </div>
+</div>
+<script>
+// ILLUSTRATIVE DATA — replace.
+EC.ready(() => {
+  const yrs = ["2021", "", "", "", "", "2026²"];
+  EC.barChart(document.getElementById('c1'), {
+    y: { domain: [0, 6], ticks: [0, 1, 2, 3, 4, 5, 6] },
+    bars: [{ value: 4.3 }, { value: 4.2 }, { value: 4.25 }, { value: 4.5 }, { value: 4.55 }, { value: 4.3, ext: 1.4 }],
+    xLabels: yrs, extLabel: "Projection²",
+    bracket: { from: 0, to: 5, text: "+6% per annum" }
+  });
+  EC.stacked100(document.getElementById('c2'), { bars: [24, 25, 26, 28, 28, 33], xLabels: yrs });
+  EC.donutRows(document.getElementById('c3'), {
+    pillHeader: "**2025 total**\n**sales,** $ billion",
+    rows: [
+      { label: "Moderate\ngrowth\n(4–9%)",  value: 18, pill: 150 },
+      { label: "Fast\ngrowth\n(10–20%)",    value: 29, pill: 96 },
+      { label: "Hyper\ngrowth\n(>20%)",     value: 47, pill: 62 }
+    ]
+  });
+});
+</script>
+</body></html>

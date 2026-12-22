@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  .title { font-size: 46px; letter-spacing: 0; line-height: 1.3; font-weight: 700; }
+  .top { display: flex; justify-content: space-between; align-items: flex-start; margin-top: 26px; }
+  .size-key { font: 400 24px/1.3 var(--sans); color: var(--text); text-align: left; }
+  .size-key .row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
+</style>
+</head><body>
+<div id="canvas" class="r4x5 light">
+  <div class="title">少数东南亚与中东市场贡献了大部分出口增量。</div>
+  <div class="unit"><b>前 12 大出口市场贸易额变化，</b>2025 vs 2024，%</div>
+  <div class="top">
+    <div id="legend"></div>
+    <div class="size-key">2024 年贸易额
+      <div class="row"><svg width="64" height="60" viewBox="0 0 64 60"><circle cx="30" cy="30" r="28" fill="none" stroke="#9A9DA1" stroke-width="1.2"/><line x1="40" x2="64" y1="30" y2="30" stroke="#9A9DA1" stroke-width="1.2"/></svg>1,000 亿美元</div>
+    </div>
+  </div>
+  <div class="chart" id="chart"></div>
+  <div class="notes"><p>资料来源：示意数据，仅用于模板测试，并非真实统计；发布前请替换为有出处的数据</p></div>
+</div>
+<script>
+// ILLUSTRATIVE DATA — replace.
+const groups = {
+  sea:  { name: "东南亚", color: "--c-teal" },
+  me:   { name: "中东",   color: "--c-aqua" },
+  eu:   { name: "欧洲",   color: "--c-electric" },
+  am:   { name: "美洲",   color: "--c-sky" },
+  ea:   { name: "东亚",   color: "--c-ice" },
+  us:   { name: "美国",   color: "--c-plum" }
+};
+EC.ready(() => {
+  EC.pinLegend(document.getElementById('legend'), groups, 2);
+  EC.bubbleLollipop(document.getElementById('chart'), {
+    y: { domain: [-34, 62], ticks: [-25, 0, 25, 50] },
+    maxR: 70, groups,
+    average: { value: 9, label: "平均" },
+    items: [
+      { label: "越南",   value: 41, size: 140, group: "sea" },
+      { label: "马来西亚", value: 27, size: 90,  group: "sea", lp: "right" },
+      { label: "印尼",   value: 19, size: 70,  group: "sea", lp: "right" },
+      { label: "阿联酋", value: 52, size: 60,  group: "me" },
+      { label: "沙特",   value: 33, size: 45,  group: "me" },
+      { label: "德国",   value: 4,  size: 160, group: "eu", lp: "below" },
+      { label: "荷兰",   value: 9,  size: 100, group: "eu", lp: "above" },
+      { label: "墨西哥", value: 15, size: 110, group: "am", lp: "above" },
+      { label: "巴西",   value: 6,  size: 60,  group: "am", lp: "above", ldx: 14 },
+      { label: "日本",   value: -3, size: 150, group: "ea", x: 0.80 },
+      { label: "韩国",   value: -6, size: 130, group: "ea", x: 0.885, lp: "above" },
+      { label: "美国",   value: -20, size: 300, group: "us", inside: true }
+    ],
+    annotations: [
+      { text: "产能转移\n带动", x: 228, y: 156, to: 0, sx: 222, sy: 148, bend: 0.3 },
+      { text: "关税影响最大", x: 560, y: 840, to: 11, sx: 718, sy: 832, bend: -0.25 }
+    ]
+  });
+});
+</script>
+</body></html>

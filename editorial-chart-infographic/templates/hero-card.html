@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  #canvas { padding: 110px 80px 80px; }
+  .statement { font-size: 92px; line-height: 1.04; max-width: 900px; position: relative; z-index: 2; }
+  .statement .hl { color: #6FB2F2; }
+  /* hero image slot: a cut-out photo (transparent PNG) the user owns or licensed. Falls back to the abstract motion art. */
+  .hero { position: absolute; left: 0; right: 0; bottom: 0; height: 900px; z-index: 1; }
+  .hero svg { position: absolute; left: 0; bottom: 0; display: block; }
+  .hero img { position: absolute; left: -40px; bottom: -20px; height: 860px; }
+  .cta-wrap { position: absolute; right: 80px; bottom: 120px; z-index: 3; }
+</style>
+</head><body>
+<div id="canvas" class="r4x5 deep">
+  <div class="statement">Low-carbon chemicals are more than a niche. <span class="hl">They are the next growth market.</span></div>
+  <div class="hero">
+    <!-- <img src="hero-cutout.png" alt=""> -->
+    <svg class="deco" id="art" width="1080" height="900" viewBox="0 0 1080 900"></svg>
+  </div>
+  <div class="cta-wrap"><span class="cta">Read the report</span></div>
+</div>
+<script>
+// Abstract fallback when no photo is supplied: a luminous sphere with motion streaks.
+EC.ready(() => {
+  const { el } = EC.util, s = document.getElementById('art');
+  if (document.querySelector('.hero img')) { s.remove(); return; }
+  const d = el('defs', {}, s);
+  const blur = (id, v) => { const f = el('filter', { id, x: '-50%', y: '-50%', width: '200%', height: '200%' }, d); el('feGaussianBlur', { stdDeviation: v }, f); };
+  blur('b8', 8); blur('b30', 30); blur('b60', 60);
+  const rg = el('radialGradient', { id: 'orb', cx: '38%', cy: '35%', r: '70%' }, d);
+  [[0, '#BFE2FF', 1], [0.35, '#5B8CFF', 1], [0.75, '#2733C9', 1], [1, '#16207A', 1]].forEach(([o, c, a]) => el('stop', { offset: o, 'stop-color': c, 'stop-opacity': a }, rg));
+  const sg = el('linearGradient', { id: 'streak', x1: '0', y1: '0', x2: '1', y2: '0' }, d);
+  [[0, 0], [0.55, .85], [1, 0]].forEach(([o, a]) => el('stop', { offset: o, 'stop-color': '#CFE6FF', 'stop-opacity': a }, sg));
+  // glow behind the orb
+  el('circle', { cx: 400, cy: 560, r: 330, fill: '#4D6BFF', opacity: .55, filter: 'url(#b60)' }, s);
+  // motion streaks trailing to the left
+  [[-120, 420, 560, 16, .9], [-60, 500, 520, 10, .7], [-160, 600, 600, 22, .55], [-40, 690, 470, 8, .6], [-100, 760, 520, 14, .45]].forEach(([x, y, w, h, o]) => {
+    el('rect', { x, y, width: w, height: h, rx: h / 2, fill: 'url(#streak)', opacity: o, filter: 'url(#b8)' }, s);
+  });
+  const back = el('g', { transform: 'translate(430 560) rotate(-14)' }, s);
+  [300, 340, 385].forEach((r, i) => el('ellipse', { cx: 0, cy: 0, rx: r, ry: r * .34, fill: 'none', stroke: '#B9D6FF', 'stroke-opacity': .3 - i * .07, 'stroke-width': 1.3 }, back));
+  el('circle', { cx: 430, cy: 560, r: 250, fill: 'url(#orb)' }, s);
+  // rim light
+  el('circle', { cx: 430, cy: 560, r: 250, fill: 'none', stroke: '#DDEEFF', 'stroke-width': 3, 'stroke-opacity': .55, filter: 'url(#b8)' }, s);
+  // fine orbit lines: front halves drawn over the orb, back halves hidden behind it
+  const cp = el('clipPath', { id: 'front' }, d); el('rect', { x: -500, y: 0, width: 1000, height: 400 }, cp);
+  const front = el('g', { transform: 'translate(430 560) rotate(-14)' }, s);
+  const fg = el('g', { 'clip-path': 'url(#front)' }, front);
+  [300, 340, 385].forEach((r, i) => el('ellipse', { cx: 0, cy: 0, rx: r, ry: r * .34, fill: 'none', stroke: '#B9D6FF', 'stroke-opacity': .5 - i * .12, 'stroke-width': 1.5 }, fg));
+});
+</script>
+</body></html>

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  .title { font-size: 46px; line-height: 1.16; }
+  .chart { margin-top: 26px; }
+</style>
+</head><body>
+<div id="canvas" class="r1x1 plain">
+  <div class="title">Leading operators rely on five core principles to scale AI across industrial operations.</div>
+  <div class="chart" id="chart"></div>
+  <div class="notes"><p>Source: Illustrative framework for template testing</p></div>
+</div>
+<script>
+EC.ready(() => {
+  EC.radialPrinciples(document.getElementById('chart'), {
+    sideTitle: "Five principles\nfor designing an\nadaptive operating\nmodel",
+    center: { icon: "brain", color: "--c-indigo" },
+    accent: "--c-indigo",
+    items: [
+      { title: "Calibrate\noperating load",     desc: "Align workflows to\ncapacity for reliable\nexecution" },
+      { title: "Protect team\ncapacity",        desc: "Safeguard and\nrestore frontline\nfocus" },
+      { title: "Enable\nclear judgment",        desc: "Create conditions\nfor high-stakes\ndecisions" },
+      { title: "Build adaptive\nfield skills",  desc: "Upgrade how teams\nthink, learn, and\nadapt" },
+      { title: "Foster resilient\nenvironments", desc: "Create and sustain\nconditions that\nsupport clarity" }
+    ]
+  });
+});
+</script>
+</body></html>

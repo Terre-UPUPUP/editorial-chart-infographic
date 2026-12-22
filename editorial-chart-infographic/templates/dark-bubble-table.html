@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  .title { font-size: 56px; line-height: 1.12; }
+  .unit { margin-top: 28px; }
+  .chart { margin-top: 40px; }
+</style>
+</head><body>
+<div id="canvas" class="r9x16 dark">
+  <div class="title">Twelve specialty-chemical niches could reach $1.8–$3.2 trillion in revenue by 2040</div>
+  <div class="unit"><b>12 specialty-chemical niches, by 2040 revenue estimate,</b> $ billion</div>
+  <div class="chart fade-bottom" id="chart"></div>
+  <div class="notes"><p>Source: Illustrative data for template testing — not real figures; replace with sourced data before publishing</p></div>
+</div>
+<script>
+// ILLUSTRATIVE DATA — replace.
+EC.ready(() => {
+  EC.bubbleTable(document.getElementById('chart'), {
+    headers: { base: "Revenue,\n2025", main: "2040 estimate", right: "(CAGR,\n2025–40, %)" },
+    rows: [
+      { label: "Battery materials",        base: 120, lo: 480, hi: 820, cagr: "10–13" },
+      { label: "Semiconductor chemicals",  base: 75,  lo: 260, hi: 430, cagr: "9–12" },
+      { label: "Bio-based polymers",       base: 18,  lo: 150, hi: 360, cagr: "15–21" },
+      { label: "Hydrogen carriers",        base: null, lo: 90, hi: 310 },
+      { label: "Specialty coatings",       base: 140, lo: 210, hi: 280, cagr: "3–5" },
+      { label: "Recycled feedstocks",      base: 22,  lo: 120, hi: 240, cagr: "12–17" },
+      { label: "Pharma intermediates",     base: 95,  lo: 160, hi: 220, cagr: "4–6" },
+      { label: "Water treatment",          base: 60,  lo: 110, hi: 170, cagr: "4–7" },
+      { label: "Electronic gases",         base: 28,  lo: 80,  hi: 140, cagr: "7–11" },
+      { label: "Agricultural biologicals", base: 15,  lo: 60,  hi: 120, cagr: "9–14" },
+      { label: "Carbon fibre precursors",  base: 9,   lo: 30,  hi: 70,  cagr: "8–14" },
+      { label: "Synthetic fuels",          base: 3,   lo: 20,  hi: 60,  cagr: "14–22" },
+      { label: "Total", total: true, base: 585, lo: 1770, hi: 3220, cagr: "8–11" }
+    ]
+  });
+});
+</script>
+</body></html>

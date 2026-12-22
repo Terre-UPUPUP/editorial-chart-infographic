@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../assets/base.css">
+<script src="../assets/charts.js"></script>
+<style>
+  .unit { font-weight: 650; }           /* conceptual diagram: whole subtitle bold, no unit tail */
+  .chart { margin-top: 70px; flex: 0 0 600px; }
+  .spacer { flex: 1 1 auto; }
+</style>
+</head><body>
+<div id="canvas" class="r1x1 plain">
+  <div class="title">Prospectus drafting now runs at two speeds, and AI has compressed only the first.</div>
+  <div class="unit">IPO prospectus workflow, by whether AI or human review sets the pace</div>
+  <div class="chart" id="chart"></div>
+  <div class="spacer"></div>
+  <div class="notes"><p>Source: Illustrative framework for template testing — not based on survey data</p></div>
+</div>
+<script>
+// CONCEPTUAL DIAGRAM — dot counts express relative effort, not measured data.
+EC.ready(() => {
+  EC.dotFlow(document.getElementById('chart'), {
+    types: { a: { name: "AI assisted", color: "--c-sky" }, b: { name: "Human pace", color: "--ink" } },
+    stages: [
+      { label: "Gather and\nscreen data",   n: 230, w: 1.25 },
+      { label: "Draft and\nmodel",           n: 230, w: 1.25 },
+      { label: "Verify and\nchallenge",      n: 110, b: 34, clip: 0.18, w: 1.0 },
+      { label: "Sign off",                   n: 14,  b: 14, w: 0.75 },
+      { label: "File and\nrespond",          n: 12,  b: 9,  w: 0.75 }
+    ],
+    neckAfter: 2, neckH: 0.26, gapW: 50,
+    arrows: ["right", "both", "right", "right"],
+    arrowColor: ["--c-sky", "--ink", "--ink", "--ink"],
+    tailArrow: true,
+    groups: [
+      { text: "Compressed", from: 0, to: 0 },
+      { text: "Compressed", from: 1, to: 1 },
+      { text: "The human bottleneck", from: 2, to: 4 }
+    ]
+  });
+});
+</script>
+</body></html>
